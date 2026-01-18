@@ -1,0 +1,9 @@
+ITEM: TIMESTEP
+0
+ITEM: NUMBER OF ENTRIES
+0
+ITEM: BOX BOUNDS ff ff ff
+0 200
+0 15
+0 10
+ITEM: ENTRIES index c_fc[1] c_fc[2] c_fc[3] c_fc[4] c_fc[5] c_fc[6] c_fc[7] c_fc[8] c_fc[9] c_fc[10] c_fc[11] c_fc[12] 

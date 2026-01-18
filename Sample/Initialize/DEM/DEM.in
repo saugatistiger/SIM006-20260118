@@ -1,0 +1,84 @@
+# VARIABLES
+variable        xlo equal -10.0
+variable        xhi equal 300.0
+variable        ylo equal 0.0
+variable        yhi equal 20
+variable        zlo equal -5
+variable        zhi equal 15
+variable        G equal 3.1e7
+variable        nu equal 0.17
+variable        e equal 0.9
+variable        muS2 equal 0.4
+variable 		diameter equal 1
+variable 		gravity equal 981.0
+variable        timestep equal 0.001
+variable        Nt_output equal 1000
+variable        skindist equal 0.1
+
+# INITIALISATION
+units           cgs
+boundary        f f p
+atom_style      granular
+atom_modify     map array
+dimension       3
+newton          off
+communicate     single vel yes
+processors      1 1 1
+
+read_data       ../../../SIM006001/output.settled.data
+
+neighbor        ${skindist} bin
+neigh_modify    delay 0
+
+# MATERIAL SETTINGS
+variable        E equal 2*${G}*(1+${nu})
+
+fix             m1 all property/global youngsModulus peratomtype ${E}
+fix             m2 all property/global poissonsRatio peratomtype ${nu}
+fix             m3 all property/global coefficientRestitution peratomtypepair 1 ${e}
+fix             m4 all property/global coefficientFriction peratomtypepair 1 ${muS2}
+
+pair_style      gran model hertz tangential history
+pair_coeff      * *
+
+# ADDITIONAL COMPUTATIONS
+compute			count all contact/atom
+compute			contacts all reduce sum c_count
+compute 		pressure all pressure thermo_temp virial
+compute         peratom all stress/atom
+compute			fc all pair/gran/local id pos force	
+
+# SIMULATION SETTINGS
+timestep        ${timestep}
+run_style       verlet
+fix             0 all gravity ${gravity} vector 0 -1 0
+#fix            1 all nve/sphere
+fix 			111 all momentum 1 linear 0 0 0
+fix 			2 all check/timestep/gran 1000 0.2 0.2
+
+fix	        	4a all wall/gran model hertz tangential history primitive type 1 xplane ${xlo}
+fix 	        4b all wall/gran model hertz tangential history primitive type 1 xplane ${xhi}
+fix	        	4c all wall/gran model hertz tangential history primitive type 1 yplane ${ylo}
+fix 	        4d all wall/gran model hertz tangential history primitive type 1 yplane ${yhi}
+fix	        	4e all wall/gran model hertz tangential history primitive type 1 zplane ${zlo}
+fix 	        4f all wall/gran model hertz tangential history primitive type 1 zplane ${zhi}
+
+fix 			m11 all mesh/surface/planar file ../DEM/m1.stl type 1
+fix 			m22 all mesh/surface/planar file ../DEM/m2.stl type 1
+fix 			m33 all mesh/surface/planar file ../DEM/m3.stl type 1
+fix 			m44 all mesh/surface/planar file ../DEM/m4.stl type 1
+fix 			m55 all mesh/surface/planar file ../DEM/m5.stl type 1
+fix 			meshwalls all wall/gran model hertz tangential history mesh n_meshes 5 meshes m11 m22 m33 m44 m55
+
+# OUTPUT SETTINGS
+variable        ymax equal ceil((bound(all,ymax)+0.5*${diameter})*1000)/1000
+thermo          ${Nt_output}
+thermo_style    custom step atoms ke v_ymax cpu
+dump            6a all custom ${Nt_output} post/dump_atom_*.packing id type x y z vx vy vz fx fy fz omegax omegay omegaz diameter c_peratom[1] c_peratom[2]  c_peratom[3]
+
+# COUPLER SETTINGS
+fix         	cfd1 all couple/cfd couple_every 1 mpi
+fix         	cfd2 all couple/cfd/force
+
+# RUN SIMULATION
+run             1

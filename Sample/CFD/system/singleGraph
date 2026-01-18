@@ -1,0 +1,383 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  5                                     |
+|   \\  /    A nd           | Web:      wwwOpenFOAMorg                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+
+// Sampling and I/O settings
+#includeEtc "caseDicts/postProcessing/graphs/sampleDict.cfg"
+
+type            sets;
+libs            ("libsampling.so");
+
+writeControl    writeTime;
+
+interpolationScheme cellPoint;
+
+setFormat   raw;
+
+setConfig
+{
+    type    midPoint;
+    axis    distance;  // x, y, z, xyz
+}
+
+sets
+(
+    line1
+    {
+        $setConfig;
+        start   ( 01   0 	  5);
+    	end     ( 01   2465     5);
+    }
+
+    line2
+    {
+        $setConfig;
+        start   ( 03   0 	  5);
+    	end     ( 03   2465     5);
+    }
+
+    line3
+    {
+        $setConfig;
+        start   ( 5   0 	  5);
+    	end     ( 5   2465   5);
+    }
+
+    line4
+    {
+        $setConfig;
+        start   ( 07   0 	  5);
+    	end     ( 07   2465   5);
+    }
+
+    line5
+    {
+        $setConfig;
+        start   ( 09   0 	  5);
+    	end     ( 09   2465   5);
+    }
+
+    line6
+    {
+        $setConfig;
+        start   (11   0 	  5);
+    	end     (11   2465   5);
+    }
+
+    line7
+    {
+        $setConfig;
+        start   (13   0 	  5);
+    	end     (13   2465   5);
+    }
+
+    line8
+    {
+        $setConfig;
+        start   (15   0 	  5);
+    	end     (15   2465   5);
+    }
+
+    line9
+    {
+        $setConfig;
+        start   (17   0 	  5);
+    	end     (17   2465   5);
+    }
+
+    line10
+    {
+        $setConfig;
+        start   (19   0 	  5);
+    	end     (19   2465   5);
+    }
+
+    line11
+    {
+        $setConfig;
+        start   (21   0 	  5);
+    	end     (21   2465   5);
+    }
+
+    line12
+    {
+        $setConfig;
+        start   (23   0 	  5);
+    	end     (23   2465   5);
+    }
+
+    line13
+    {
+        $setConfig;
+        start   (25   0 	  5);
+    	end     (25   2465   5);
+    }
+
+    line14
+    {
+        $setConfig;
+        start   (27   0 	  5);
+    	end     (27   2465   5);
+    }
+
+    line15
+    {
+        $setConfig;
+        start   (29   0 	  5);
+    	end     (29   2465   5);
+    }
+
+    line16
+    {
+        $setConfig;
+        start   (31   0 	  5);
+    	end     (31   2465   5);
+    }
+
+    line17
+    {
+        $setConfig;
+        start   (33   0 	  5);
+    	end     (33   2465   5);
+    }
+
+    line18
+    {
+        $setConfig;
+        start   (35   0 	  5);
+    	end     (35   2465   5);
+    }
+
+    line19
+    {
+        $setConfig;
+        start   (37   0 	  5);
+    	end     (37   2465   5);
+    }
+
+    line20
+    {
+        $setConfig;
+        start   (39   0 	  5);
+    	end     (39   2465   5);
+    }
+
+    line21
+    {
+        $setConfig;
+        start   ( 41  0 	  5);
+    	end     ( 41   2465   5);
+    }
+
+    line22
+    {
+        $setConfig;
+        start   ( 43   0 	  5);
+    	end     ( 43   2465   5);
+    }
+
+    line23
+    {
+        $setConfig;
+        start   ( 45   0 	  5);
+    	end     ( 45   2465   5);
+    }
+
+    line24
+    {
+        $setConfig;
+        start   ( 47   0 	  5);
+    	end     ( 47   2465   5);
+    }
+
+    line25
+    {
+        $setConfig;
+        start   ( 49   0 	  5);
+    	end     ( 49   2465   5);
+    }
+
+    line26
+    {
+        $setConfig;
+        start   ( 51   0 	  5);
+    	end     ( 51   2465   5);
+    }
+
+    line27
+    {
+        $setConfig;
+        start   ( 53   0 	  5);
+    	end     ( 53   2465   5);
+    }
+
+    line28
+    {
+        $setConfig;
+        start   ( 55   0 	  5);
+    	end     ( 55   2465   5);
+    }
+
+    line29
+    {
+        $setConfig;
+        start   ( 57   0 	  5);
+    	end     ( 57   2465   5);
+    }
+
+    line30
+    {
+        $setConfig;
+        start   ( 59   0 	  5);
+    	end     ( 59   2465   5);
+    }
+
+    line31
+    {
+        $setConfig;
+        start   ( 61  0 	  5);
+    	end     ( 61   2465   5);
+    }
+
+    line32
+    {
+        $setConfig;
+        start   ( 63   0 	  5);
+    	end     ( 63   2465   5);
+    }
+
+    line33
+    {
+        $setConfig;
+        start   ( 65   0 	  5);
+    	end     ( 65   2465   5);
+    }
+
+    line34
+    {
+        $setConfig;
+        start   ( 67   0 	  5);
+    	end     ( 67   2465   5);
+    }
+
+    line35
+    {
+        $setConfig;
+        start   ( 69   0 	  5);
+    	end     ( 69   2465   5);
+    }
+
+    line36
+    {
+        $setConfig;
+        start   ( 71   0 	  5);
+    	end     ( 71   2465   5);
+    }
+
+    line37
+    {
+        $setConfig;
+        start   ( 73   0 	  5);
+    	end     ( 73   2465   5);
+    }
+
+    line38
+    {
+        $setConfig;
+        start   ( 75   0 	  5);
+    	end     ( 75   2465   5);
+    }
+
+    line39
+    {
+        $setConfig;
+        start   ( 77   0 	  5);
+    	end     ( 77   2465   5);
+    }
+
+    line40
+    {
+        $setConfig;
+        start   ( 79   0 	  5);
+    	end     ( 79   2465   5);
+    }
+
+    line41
+    {
+        $setConfig;
+        start   ( 81  0 	  5);
+    	end     ( 81   2465   5);
+    }
+
+    line42
+    {
+        $setConfig;
+        start   ( 83   0 	  5);
+    	end     ( 83   2465   5);
+    }
+
+    line43
+    {
+        $setConfig;
+        start   ( 85   0 	  5);
+    	end     ( 85   2465   5);
+    }
+
+    line44
+    {
+        $setConfig;
+        start   ( 87   0 	  5);
+    	end     ( 87   2465   5);
+    }
+
+    line45
+    {
+        $setConfig;
+        start   ( 89   0 	  5);
+    	end     ( 89   2465   5);
+    }
+
+    line46
+    {
+        $setConfig;
+        start   ( 91   0 	  5);
+    	end     ( 91   2465   5);
+    }
+
+    line47
+    {
+        $setConfig;
+        start   ( 93   0 	  5);
+    	end     ( 93   2465   5);
+    }
+
+    line48
+    {
+        $setConfig;
+        start   ( 95   0 	  5);
+    	end     ( 95   2465   5);
+    }
+
+    line49
+    {
+        $setConfig;
+        start   ( 97   0 	  5);
+    	end     ( 97   2465   5);
+    }
+
+    line50
+    {
+        $setConfig;
+        start   ( 99   0 	  5);
+    	end     ( 99   2465   5);
+    }
+
+);
+
+fields  (U k epsilon nut alpha);
+
+// ************************************************************************* //

@@ -1,0 +1,22 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  5                                     |
+|   \\  /    A nd           | Web:      www.OpenFOAM.org                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+
+// Sampling and I/O settings
+
+volFieldValue 
+{ 
+type            volFieldValue;
+libs ("libfieldFunctionObjects.so");
+fields (p U); 
+writeControl timeStep; 
+writeFields no; // yes | no 
+regionType all; 
+operation average; 
+} 
+
+// ************************************************************************* //

@@ -1,0 +1,78 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2.2.2                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.org                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version  2.0;
+    format   ascii;
+    class    volScalarField;
+    object   k;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions   [0 2 -2 0 0 0 0];
+
+internalField    uniform 400;
+
+boundaryField
+{
+    inlet
+    {
+        type            codedFixedValue;
+
+	value 		uniform  400;
+
+	name		newProfile1;
+
+	code
+	#{
+		const vectorField& Cf = patch().Cf();
+		scalarField& field = *this;
+		forAll(Cf,faceI)
+		{
+			const scalar x = Cf[faceI][0];
+			const scalar y = Cf[faceI][1];
+			const scalar t = this->db().time().value();
+			double h = 128;
+			double Ck = 0.41;		
+double us =9.85;
+			double Dk = 4.72;
+			field[faceI] = us*us/pow(0.09,0.5);
+		}
+	#};
+    }
+
+    outlet
+    {
+        type 		zeroGradient;
+    }
+    top
+    {
+        type 		zeroGradient;
+    }
+    wall_f
+    {
+	//type 		zeroGradient;
+        type        kqRWallFunction;
+        value       uniform 400;
+    }
+
+    wall_nf
+    {
+	//type 		zeroGradient;
+        type        kqRWallFunction;
+        value       uniform 400;
+    }
+
+    sides
+    {
+        type         zeroGradient;
+    }
+
+
+}
+// ************************************************************************* //

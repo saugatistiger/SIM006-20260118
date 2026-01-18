@@ -1,0 +1,223 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  1.4                                   |
+|   \\  /    A nd           | Web:      http://www.openfoam.org               |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+
+
+FoamFile
+{
+    version         2.0;
+    format          ascii;
+
+    root            "";
+    case            "";
+    instance        "";
+    local           "";
+
+    class           dictionary;
+    object          couplingProperties;
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+//===========================================================================//
+// sub-models & settings
+
+modelType "A"; // A or B
+
+couplingInterval 1;
+
+voidFractionModel divided;
+
+locateModel engineIB;
+
+meshMotionModel noMeshMotion;
+
+IOModel "basicIO";
+
+probeModel off;
+
+dataExchangeModel twoWayMPI;//twoWayM2M;//twoWayFiles;//oneWayVTK;//
+
+averagingModel dense;//dilute;//
+
+clockModel standardClock;//off;
+
+smoothingModel off;
+
+forceModels
+(
+    SS_turb_lift_mod_20251111
+    gradPForce
+    viscForce_mod
+    Archimedes
+    DiFeliceDrag
+);
+
+constDiffSmoothingProps
+{
+    lowerLimit 0.1;
+    upperLimit 1e10;
+    smoothingLength 1500e-6;
+    smoothingLengthReferenceField 9000e-6;
+    sSmoothField voidFraction;
+}
+
+momCoupleModels
+(
+    implicitCouple
+);
+
+//turbulenceModelType "RASProperties";//"LESProperties";//OFversion24x
+turbulenceModelType turbulenceProperties;//"LESProperties";//OFversion30x
+
+//===========================================================================//
+// sub-model properties
+
+implicitCoupleProps
+{
+    velFieldName "U";
+    granVelFieldName "Us";
+    voidfractionFieldName "voidfraction";
+}
+
+ArchimedesProps
+{
+    gravityFieldName "g";
+}
+
+gradPForceProps
+{
+    pFieldName "p";
+    voidfractionFieldName "voidfraction";
+    velocityFieldName "U";
+    //interpolation true;
+}
+
+viscForce_modProps
+{
+    velocityFieldName "U";
+    interpolation true;
+}
+
+volWeightedAverageProps
+{
+    scalarFieldNames
+    (
+        voidfraction
+    );
+    vectorFieldNames
+    (
+    );
+    upperThreshold 0.999;
+    lowerThreshold 0;
+    verbose;
+}
+
+totalMomentumExchangeProps
+{
+    implicitMomExFieldName "Ksl";
+    explicitMomExFieldName "none";
+    fluidVelFieldName "U";
+    granVelFieldName "Us";
+}
+
+GidaspowDragProps
+{
+    velFieldName "U";
+    voidfractionFieldName "voidfraction";
+    granVelFieldName "Us";
+}
+
+DiFeliceDragProps
+{
+    velFieldName "U";
+    voidfractionFieldName "voidfraction";
+    granVelFieldName "Us";
+}
+
+// KochHillDragProps
+// {
+//     velFieldName "U";
+//     voidfractionFieldName "voidfraction";
+// }
+
+ virtualMassForceProps
+ {
+     velFieldName "U";
+     densityFieldName "rho";
+     phiFieldName "phi";
+     treatForceExplicit false;
+     treatForceDEM true;
+     splitUrelCalculation true;
+ }
+
+// oneWayVTKProps
+// {
+//     couplingFilename "vtk_out%4.4d.vtk";
+//     maxNumberOfParticles 30000;
+// }
+
+// twoWayFilesProps
+// {
+//     maxNumberOfParticles 10100;
+// }
+
+// engineProps
+// {
+//     treeSearch true;
+// }
+
+dividedProps
+{
+    alphaMin 0.1;
+    procBoundaryCorrection true;
+}
+
+engineIBProps
+{
+    treeSearch false;
+    zSplit 2;
+    xySplit 4;
+}
+
+twoWayMPIProps
+{
+    //maxNumberOfParticles 10100;
+    liggghtsPath "../DEM/DEM.in";
+}
+
+SS_turb_liftProps
+{
+    velFieldName "U";
+    velFieldName1 "k";
+    voidfractionFieldName "voidfraction";
+    useSecondOrderTerms;
+    interpolation true;
+    treatForceExplicit false;
+    //verbose true;
+}
+
+SS_turb_lift_mod_20251111Props
+{
+    velFieldName "U";
+    velFieldName1 "k";
+    H 4.65;
+    useSecondOrderTerms;
+    interpolation false;
+    treatForceExplicit false;
+    voidfractionFieldName "voidfraction";
+    granVelFieldName "Us";
+    //verbose true;
+}
+
+
+// twoWayM2MProps
+// {
+//     maxNumberOfParticles 10100;
+//     liggghtsPath "../DEM/in.liggghts_run";
+// }
+// ************************************************************************* //

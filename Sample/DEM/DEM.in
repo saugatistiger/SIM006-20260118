@@ -1,0 +1,81 @@
+# VARIABLES
+variable        xlo equal 0
+variable        xhi equal 300
+variable        ylo equal 0.0
+variable        yhi equal 20
+variable        zlo equal -10
+variable        zhi equal 20
+variable        G equal 3.1e7
+variable        nu equal 0.17
+variable        e equal 0.9
+variable        muS2 equal 0.4
+variable 		diameter equal 1
+variable 		gravity equal 981.0
+variable        timestep equal 1e-4
+variable        Nt_output equal 1000
+variable        skindist equal 0.3
+
+# INITIALISATION
+units           cgs
+boundary        p f p
+atom_style      granular
+atom_modify     map array
+dimension       3
+newton          off
+communicate     single vel yes
+processors      4 1 1
+
+read_data       ../../SIM006001/output.settled.data
+
+neighbor        ${skindist} bin
+neigh_modify    delay 0
+
+# GROUP PARTICLES
+region domain_fixed block 0 100 0 10 0 10 units box
+group fixed region domain_fixed
+
+region domain_move block 100 200 0 10 0 10 units box
+group mobile region domain_move
+
+# MATERIAL SETTINGS
+variable        E equal 2*${G}*(1+${nu})
+
+fix             m1 mobile property/global youngsModulus peratomtype ${E}
+fix             m2 mobile property/global poissonsRatio peratomtype ${nu}
+fix             m3 mobile property/global coefficientRestitution peratomtypepair 1 ${e}
+fix             m4 mobile property/global coefficientFriction peratomtypepair 1 ${muS2}
+
+pair_style      gran model hertz tangential history
+pair_coeff      * *
+
+# SIMULATION SETTINGS
+timestep        ${timestep}
+run_style       verlet
+fix             0 mobile gravity ${gravity} vector 0 -1 0
+fix            	1 mobile nve/sphere
+fix 			2 mobile check/timestep/gran 1000 0.2 0.2
+fix 			111 fixed momentum 1 linear 0 0 0
+
+fix	        	4c mobile wall/gran model hertz tangential history primitive type 1 yplane ${ylo}
+fix 	        4d mobile wall/gran model hertz tangential history primitive type 1 yplane ${yhi}
+
+fix 			m11 mobile mesh/surface/planar file ../DEM/m1.stl type 1
+fix 			m22 mobile mesh/surface/planar file ../DEM/m2.stl type 1
+fix 			m33 mobile mesh/surface/planar file ../DEM/m3.stl type 1
+fix 			m44 mobile mesh/surface/planar file ../DEM/m4.stl type 1
+fix 			m55 mobile mesh/surface/planar file ../DEM/m5.stl type 1
+fix 			meshwalls mobile wall/gran model hertz tangential history mesh n_meshes 5 meshes m11 m22 m33 m44 m55
+
+# OUTPUT SETTINGS
+variable        ymax equal ceil((bound(all,ymax)+0.5*${diameter})*1000)/1000
+
+thermo          ${Nt_output}
+thermo_style    custom step atoms ke v_ymax cpu
+dump            6a all custom ${Nt_output} post/dump_atom_*.packing id type x y z vx vy vz fx fy fz omegax omegay omegaz diameter
+
+# COUPLER SETTINGS
+fix         	cfd1 mobile couple/cfd couple_every 50 mpi
+fix         	cfd2 mobile couple/cfd/force
+
+# RUN SIMULATION
+run             1
